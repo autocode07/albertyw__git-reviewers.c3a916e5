@@ -128,8 +128,6 @@ class FindArcCommitReviewers(FindLogReviewers):
         reviewers_identifier = 'Reviewed By: '
         reviewers = Counter()  # type: typing.Counter[str]
         for line in git_commit_messages:
-            if reviewers_identifier not in line:
-                continue
             line = line.replace(reviewers_identifier, '')
             line_reviewers = line.split(', ')
             line_reviewers = [r.strip() for r in line_reviewers]
