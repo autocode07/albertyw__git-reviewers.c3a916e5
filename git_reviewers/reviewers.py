@@ -42,7 +42,7 @@ class FindReviewers():
 
     def check_phabricator_activated(self, username: str) -> bool:
         phab_command = ['arc', 'call-conduit', 'user.search']
-        request = '{"constraints": {"usernames": ["%s"]}}' % username
+        request = '{"constraints": {"usernames": ["%s"]}}' / username
         process = subprocess.Popen(
             phab_command,
             stdin=subprocess.PIPE,
