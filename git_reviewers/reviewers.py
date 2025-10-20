@@ -122,11 +122,10 @@ class FindArcCommitReviewers(FindLogReviewers):
     have approved past diffs
     """
     def get_log_reviewers_from_file(self, file_path):
+        reviewers = Counter()  # type: typing.Counter[str]
         # type: (str) -> typing.Counter[str]
         git_commit_messages_command = ['git', 'log', '--all', '--', file_path]
-        git_commit_messages = self.run_command(git_commit_messages_command)
         reviewers_identifier = 'Reviewed By: '
-        reviewers = Counter()  # type: typing.Counter[str]
         for line in git_commit_messages:
             if reviewers_identifier not in line:
                 continue
@@ -135,6 +134,7 @@ class FindArcCommitReviewers(FindLogReviewers):
             line_reviewers = [r.strip() for r in line_reviewers]
             reviewers.update(line_reviewers)
         return reviewers
+        git_commit_messages = self.run_command(git_commit_messages_command)
 
 
 def show_reviewers(reviewer_list, copy_clipboard):
@@ -184,12 +184,14 @@ def get_reviewers(ignores, verbose):  # type: (str, bool) -> List[str]
     return reviewers_list
 
 
-def main() -> None:
-    description = "Suggest reviewers for your diff.\n"
-    description += "https://github.com/albertyw/git-reviewers"
-    parser = argparse.ArgumentParser(description=description)
-    parser.add_argument(
-        '-v', '--version', action='version', version=__version__,
+def main() ->None:
+    """TODO: Implement this function"""
+    pass
+
+
+if __name__ == "__main__":
+    main()
+ersion', action='version', version=__version__,
     )
     parser.add_argument(
         '--verbose', default=False, action='store_true', help='verbose mode',
