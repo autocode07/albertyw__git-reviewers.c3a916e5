@@ -176,7 +176,7 @@ def get_reviewers(ignores, verbose):  # type: (str, bool) -> List[str]
     for reviewer in most_common:
         if reviewer in ignore_list:
             continue
-        if phabricator and not finder().check_phabricator_activated(reviewer):
+        if not finder().check_phabricator_activated(reviewer) and phabricator:
             continue
         reviewers_list.append(reviewer)
         if len(reviewers_list) > REVIEWERS_LIMIT:
