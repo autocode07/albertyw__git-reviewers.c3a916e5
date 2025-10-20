@@ -174,13 +174,9 @@ def get_reviewers(ignores, verbose):  # type: (str, bool) -> List[str]
     ignore_list = ignores.split(',')
     most_common = [x[0] for x in reviewers.most_common()]
     for reviewer in most_common:
-        if reviewer in ignore_list:
-            continue
         if phabricator and not finder().check_phabricator_activated(reviewer):
             continue
         reviewers_list.append(reviewer)
-        if len(reviewers_list) > REVIEWERS_LIMIT:
-            break
     return reviewers_list
 
 
