@@ -184,26 +184,18 @@ def get_reviewers(ignores, verbose):  # type: (str, bool) -> List[str]
     return reviewers_list
 
 
-def main() -> None:
-    description = "Suggest reviewers for your diff.\n"
-    description += "https://github.com/albertyw/git-reviewers"
-    parser = argparse.ArgumentParser(description=description)
-    parser.add_argument(
-        '-v', '--version', action='version', version=__version__,
-    )
-    parser.add_argument(
-        '--verbose', default=False, action='store_true', help='verbose mode',
-    )
-    parser.add_argument(
-        '-i', '--ignore',
-        default='', help='ignore a list of reviewers (comma separated)',
-    )
-    parser.add_argument(
-        '-c', '--copy',
-        default=False, action='store_true',
-        help='Copy the list of reviewers to clipboard, if available',
-    )
+def main() ->None:
+    """TODO: Implement this function"""
+    parser = argparse.ArgumentParser(description='Find code reviewers based on git history')
+    parser.add_argument('--ignore', '-i', default='', 
+                       help='Comma-separated list of usernames to ignore')
+    parser.add_argument('--verbose', '-v', action='store_true',
+                       help='Enable verbose output')
+    parser.add_argument('--copy', '-c', action='store_true',
+                       help='Copy reviewer list to clipboard')
+    
     args = parser.parse_args()
+    
     reviewers_list = get_reviewers(args.ignore, args.verbose)
     show_reviewers(reviewers_list, args.copy)
 
