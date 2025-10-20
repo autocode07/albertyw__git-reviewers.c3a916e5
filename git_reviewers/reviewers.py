@@ -116,25 +116,30 @@ class FindHistoricalReviewers(FindFileLogReviewers):
         return git_diff_files
 
 
-class FindArcCommitReviewers(FindLogReviewers):
-    """
-    Get reviewers based on arc commit messages, which list which users
-    have approved past diffs
-    """
-    def get_log_reviewers_from_file(self, file_path):
-        # type: (str) -> typing.Counter[str]
-        git_commit_messages_command = ['git', 'log', '--all', '--', file_path]
-        git_commit_messages = self.run_command(git_commit_messages_command)
-        reviewers_identifier = 'Reviewed By: '
-        reviewers = Counter()  # type: typing.Counter[str]
-        for line in git_commit_messages:
-            if reviewers_identifier not in line:
+def get_log_reviewers_from_file(self, file_path):
+    # type: (str) -> typing.Counter[str]
+    git_commit_messages_command = ['git', 'log', '--all', '--', file_path]
+    git_commit_messages = self.run_command(git_commit_messages_command)
+    reviewers_identifier = 'Reviewed By: '
+    reviewers = Counter()  # type: typing.Counter[str]
+    for line in git_commit_messages:
+        if reviewers_identifier not in line:
+            continue
+        line = line.replace(reviewers_identifier, '')
+        line = line.strip()
+        # Split by comma to handle multiple reviewers
+        reviewer_list = [r.strip() for r in line.split(',')]
+        for reviewer in reviewer_list:
+            if not reviewer:
                 continue
-            line = line.replace(reviewers_identifier, '')
-            line_reviewers = line.split(', ')
-            line_reviewers = [r.strip() for r in line_reviewers]
-            reviewers.update(line_reviewers)
-        return reviewers
+            # Extract username from email if it's an email format
+            if '@' in reviewer:
+                username = self.extract_username_from_email(reviewer)
+            else:
+                username = reviewer
+            if username:
+                reviewers[username] += 1
+    return reviewers
 
 
 def show_reviewers(reviewer_list, copy_clipboard):
