@@ -27,11 +27,18 @@ class FindReviewers():
 
     def run_command(self, command: List[str]) -> List[str]:
         """ Wrapper for running external subprocesses """
-        process = subprocess.run(command, stdout=subprocess.PIPE)
-        data = process.stdout.decode("utf-8").strip()
-        if data:
-            return data.split('\n')
-        return []
+        try:
+            result = subprocess.run(
+                command,
+                capture_output=True,
+                text=True,
+                check=True
+            )
+            # Split output into lines and filter out empty lines
+            return [line for line in result.stdout.split('\n') if line.strip()]
+        except subprocess.CalledProcessError:
+            # Return empty list if command fails
+            return []
 
     def extract_username_from_email(self, email: str) -> str:
         """ Given an email, extract the username for that email """
