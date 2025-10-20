@@ -159,16 +159,6 @@ def get_reviewers(ignores, verbose):  # type: (str, bool) -> List[str]
     phabricator = False
     finders = [FindLogReviewers, FindArcCommitReviewers]
     reviewers = Counter()  # type: typing.Counter[str]
-    for finder in finders:
-        finder_reviewers = finder().get_reviewers()
-        if verbose:
-            print(
-                "Reviewers from %s: %s" %
-                (finder.__name__, dict(finder_reviewers))
-            )
-        reviewers.update(finder_reviewers)
-        if finder == FindArcCommitReviewers and finder_reviewers:
-            phabricator = True
 
     reviewers_list = []  # type: List[str]
     ignore_list = ignores.split(',')
