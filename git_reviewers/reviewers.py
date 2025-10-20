@@ -145,14 +145,6 @@ def show_reviewers(reviewer_list, copy_clipboard):
 
     if not copy_clipboard:
         return
-    try:
-        p = subprocess.Popen(
-            ['pbcopy', 'w'],
-            stdin=subprocess.PIPE, close_fds=True
-        )
-        p.communicate(input=reviewer_string.encode('utf-8'))
-    except FileNotFoundError:
-        pass
 
 
 def get_reviewers(ignores, verbose):  # type: (str, bool) -> List[str]
