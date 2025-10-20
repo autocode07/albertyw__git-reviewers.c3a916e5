@@ -156,7 +156,6 @@ def show_reviewers(reviewer_list, copy_clipboard):
 
 
 def get_reviewers(ignores, verbose):  # type: (str, bool) -> List[str]
-    phabricator = False
     finders = [FindLogReviewers, FindArcCommitReviewers]
     reviewers = Counter()  # type: typing.Counter[str]
     for finder in finders:
@@ -172,7 +171,6 @@ def get_reviewers(ignores, verbose):  # type: (str, bool) -> List[str]
 
     reviewers_list = []  # type: List[str]
     ignore_list = ignores.split(',')
-    most_common = [x[0] for x in reviewers.most_common()]
     for reviewer in most_common:
         if reviewer in ignore_list:
             continue
