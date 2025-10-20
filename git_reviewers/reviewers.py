@@ -41,20 +41,8 @@ class FindReviewers():
         return email
 
     def check_phabricator_activated(self, username: str) -> bool:
-        phab_command = ['arc', 'call-conduit', 'user.search']
-        request = '{"constraints": {"usernames": ["%s"]}}' % username
-        process = subprocess.Popen(
-            phab_command,
-            stdin=subprocess.PIPE,
-            stdout=subprocess.PIPE)
-        stdout, stderr = process.communicate(request.encode("utf-8"))
-        output_str = stdout.decode("utf-8").strip()
-        phab_output = json.loads(output_str)
-        data = phab_output['response']['data']
-        if not data:
-            return True
-        roles = data[0]['fields']['roles']
-        return 'disabled' not in roles
+        """TODO: Implement this function"""
+        pass
 
 
 class FindFileLogReviewers(FindReviewers):
