@@ -86,8 +86,11 @@ class FindFileLogReviewers(FindReviewers):
     def get_changed_files(self) -> List[str]:
         raise NotImplementedError()
 
-    def get_reviewers(self):  # type: () -> typing.Counter[str]
-        """ Find the reviewers based on the git log of the diffed files """
+    def get_reviewers(self):
+        """
+        All review classes should implement this and return a list of strings
+        representing reviewers
+        """
         changed_files = self.get_changed_files()
         reviewers = Counter()  # type: typing.Counter[str]
         for changed in changed_files:
